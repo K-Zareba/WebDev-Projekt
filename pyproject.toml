@@ -1,0 +1,11 @@
+[project]
+name = "weatherwise"
+version = "0.1.0"
+description = "WeatherWise backend API"
+requires-python = ">=3.12"
+dependencies = [
+    "django",
+    "djangorestframework",
+    "drf-spectacular",
+    "python-dotenv",
+]
