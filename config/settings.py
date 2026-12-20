@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'rest_framework.authtoken',
     'drf_spectacular',
     'apps.locations',
     'apps.weather',
@@ -136,11 +137,22 @@ MAILERS = {
 }
 
 REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    ],
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'EXCEPTION_HANDLER': 'apps.locations.errors.api_exception_handler',
 }
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'WeatherWise API',
-    'DESCRIPTION': 'Backend API aplikacji WeatherWise do analizy pogody i planowania aktywności',
-    'VERSION': '0.1.0',
+    'DESCRIPTION': 'Backend API aplikacji WeatherWise do obsługi lokalizacji, pogody i aktywności.',
+    'VERSION': '0.2.0',
 }
+
+OPEN_METEO_GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search'
+OPEN_METEO_FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'
+WEATHER_HTTP_TIMEOUT = 10

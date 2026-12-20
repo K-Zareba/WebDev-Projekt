@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "weatherwise"
 version = "0.1.0"
@@ -8,4 +12,8 @@ dependencies = [
     "djangorestframework",
     "drf-spectacular",
     "python-dotenv",
+    "requests",
 ]
+
+[tool.setuptools.packages.find]
+include = ["apps*", "config*"]
