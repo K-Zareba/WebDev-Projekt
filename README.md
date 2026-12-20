@@ -17,3 +17,4 @@ W macOS/Linux aktywuj środowisko poleceniem `source .venv/bin/activate`.
 - Schemat OpenAPI: <http://127.0.0.1:8000/api/schema/>
 - Testy: `python manage.py test tests`
 - Dokumentacja endpointów i przykładowych żądań/odpowiedzi JSON do CEZ: [docs/API_CEZ.md](docs/API_CEZ.md)
+
